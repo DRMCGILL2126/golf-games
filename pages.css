@@ -1,0 +1,19 @@
+/* The site's plain pages: privacy, help and course names. */
+:root { --ink: #12263a; --ground: #f4f7f9; --sky: #cde3f0; --line: #d3dde5; --flag: #d23a25; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.5 'Archivo Variable', Archivo, system-ui, sans-serif; }
+header { background: var(--sky); padding: 28px max(20px, calc(50% - 20rem + 20px)) 26px; }
+main, footer { max-width: 40rem; margin: 0 auto; }
+header p { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+header svg { width: 26px; height: 24px; color: var(--flag); }
+h1 { font-size: 38px; line-height: 1.1; font-weight: 800; margin: 12px 0 0; }
+main { padding: 8px 20px 24px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 34px 0 6px; }
+h3 { font-size: 18px; margin: 22px 0 2px; }
+p { margin: 0 0 12px; }
+header p { margin-bottom: 0; }
+ul { margin: 0 0 12px; padding-left: 1.2em; }
+li { margin-bottom: 6px; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+footer { border-top: 1px solid var(--line); padding: 18px 20px 48px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
