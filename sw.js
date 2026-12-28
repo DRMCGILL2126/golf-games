@@ -8,6 +8,7 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
 const address = (path) => new URL(path, self.registration.scope).href;
+const HOMES = [new URL(address('./')).pathname, new URL(address('./index.html')).pathname];
 /** Every file a version of the page may need. The build lists them in the page. */
 const filesIn = (html) => (/<meta name="files" content="([^"]*)"/.exec(html)?.[1] ?? '').split(' ').filter(Boolean).map(address);
 
@@ -45,8 +46,10 @@ function page(e) {
 const file = async (e) => (await caches.match(e.request, SAVED)) ?? fetch(e.request);
 
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  if (e.request.mode === 'navigate') e.respondWith(page(e));
+  const { origin, pathname } = new URL(e.request.url);
+  if (e.request.method !== 'GET' || origin !== location.origin) return;
+  // Privacy, help and course names are pages of their own.
+  if (e.request.mode === 'navigate') { if (HOMES.includes(pathname)) e.respondWith(page(e)); }
   else if (e.request.url.includes('/assets/')) e.respondWith(file(e));
 });
 
